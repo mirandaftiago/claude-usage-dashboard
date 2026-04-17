@@ -16,6 +16,8 @@ As a last resort, consider migrating to `ccusage`.
 """
 
 import json
+import platform
+import subprocess
 import sys
 import time
 import urllib.error
