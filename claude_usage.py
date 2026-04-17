@@ -84,8 +84,8 @@ def _load_from_macos_keychain() -> dict | None:
     the payload can't be parsed.
     """
     try:
-        result = subprocess.run(
-            ["security", "find-generic-password", "-s", KEYCHAIN_SERVICE_NAME, "-w"],
+        result = subprocess.run(  # noqa: S603
+            ["security", "find-generic-password", "-s", KEYCHAIN_SERVICE_NAME, "-w"],  # noqa: S607
             capture_output=True,
             text=True,
             timeout=5,
@@ -114,8 +114,8 @@ def _load_from_windows_credential_manager() -> dict | None:
         "[System.Text.Encoding]::UTF8.GetString($_) }"
     )
     try:
-        result = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", ps_script],
+        result = subprocess.run(  # noqa: S603
+            ["powershell", "-NoProfile", "-Command", ps_script],  # noqa: S607
             capture_output=True,
             text=True,
             timeout=5,
